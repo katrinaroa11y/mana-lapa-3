@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { StickyMobileCta } from './components/StickyMobileCta';
+import { trackCtaClick, CtaLocation } from './utils/analytics';
 
 const AboutSection = lazy(() =>
   import('./components/AboutSection').then((m) => ({ default: m.AboutSection }))
@@ -84,7 +86,8 @@ export default function App() {
     }
   };
 
-  const handleOpenBooking = (serviceId?: string) => {
+  const handleOpenBooking = (serviceId?: string, location: CtaLocation = 'other') => {
+    trackCtaClick(location);
     setSelectedServiceId(serviceId);
     setIsBookingOpen(true);
   };
@@ -94,12 +97,13 @@ export default function App() {
   const isSinglePostPage = currentPath.startsWith('/blogs/') && currentPath.length > 7;
   const singlePostSlug = isSinglePostPage ? currentPath.replace('/blogs/', '') : '';
   const isContactsPage = currentPath === '/kontakti' || currentPath === '/kontakti/';
+  const isHomePage = currentPath === '/';
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#455260] font-sans antialiased selection:bg-[#668261] selection:text-[#FAF8F5] flex flex-col">
       {/* Navigation Header */}
       <Header
-        onOpenBooking={handleOpenBooking}
+        onOpenBooking={(serviceId) => handleOpenBooking(serviceId, 'other')}
         onNavigateHome={handleNavigateHome}
         onNavigateBlogs={() => navigate('/blogs')}
         onNavigateContacts={() => navigate('/kontakti')}
@@ -114,7 +118,7 @@ export default function App() {
               slug={singlePostSlug}
               onBackToBlogs={() => navigate('/blogs')}
               onSelectPost={(slug) => navigate(`/blogs/${slug}`)}
-              onOpenBooking={() => handleOpenBooking()}
+              onOpenBooking={() => handleOpenBooking(undefined, 'other')}
               onNavigateHome={handleNavigateHome}
             />
           </Suspense>
@@ -134,12 +138,12 @@ export default function App() {
         ) : (
           /* Main Homepage View */
           <>
-            <HeroSection onOpenBooking={() => handleOpenBooking()} />
+            <HeroSection onOpenBooking={() => handleOpenBooking(undefined, 'hero')} />
             <Suspense fallback={null}>
               <AboutSection />
             </Suspense>
             <Suspense fallback={null}>
-              <ServicesSection onOpenBooking={handleOpenBooking} />
+              <ServicesSection onOpenBooking={(serviceId) => handleOpenBooking(serviceId, 'other')} />
             </Suspense>
             <Suspense fallback={null}>
               <TopicsSection />
@@ -161,11 +165,17 @@ export default function App() {
       <Suspense fallback={null}>
         <Footer
           onOpenPrivacy={() => setIsPrivacyOpen(true)}
-          onOpenBooking={() => handleOpenBooking()}
+          onOpenBooking={() => handleOpenBooking(undefined, 'other')}
           onNavigateBlogs={() => navigate('/blogs')}
           onNavigateHome={handleNavigateHome}
+          hasMobileStickyCta={isHomePage}
         />
       </Suspense>
+
+      {/* Mobile Sticky CTA (only on homepage '/', <= 768px) */}
+      {isHomePage && (
+        <StickyMobileCta onOpenBooking={() => handleOpenBooking(undefined, 'sticky')} />
+      )}
 
       {/* Booking Modal */}
       {isBookingOpen && (

@@ -7,6 +7,7 @@ import Banknote from 'lucide-react/dist/esm/icons/banknote';
 import Check from 'lucide-react/dist/esm/icons/check';
 import Calendar from 'lucide-react/dist/esm/icons/calendar';
 import { renderFormattedText } from '../utils/formatText';
+import { trackCtaClick } from '../utils/analytics';
 
 interface ServicesSectionProps {
   onOpenBooking: (serviceId?: string) => void;
@@ -77,7 +78,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 )}
 
                 {/* Benefits */}
-                <div className="space-y-3.5 mb-8">
+                <div className="space-y-3.5 mb-2 min-[769px]:mb-8">
                   {service.benefits.map((benefit, bIdx) => (
                     <div
                       key={bIdx}
@@ -90,12 +91,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </div>
               </div>
 
-              {/* Card Footer */}
-              <div className="pt-2">
+              {/* Card Footer - hidden on mobile (<= 768px) where sticky CTA is used */}
+              <div className="hidden min-[769px]:block pt-2">
                 <button
                   id={`service-book-btn-${service.id}`}
                   onClick={() => {
                     if (service.id === 'nodarbibas-un-lekcijas') {
+                      trackCtaClick('other');
                       const elem =
                         document.getElementById('nosutit-zinu') ||
                         document.getElementById('kontakti');

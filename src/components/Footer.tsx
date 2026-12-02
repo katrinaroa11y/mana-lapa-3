@@ -9,13 +9,15 @@ interface FooterProps {
   onOpenBooking: () => void;
   onNavigateBlogs?: () => void;
   onNavigateHome?: (sectionId?: string) => void;
+  hasMobileStickyCta?: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenPrivacy,
   onOpenBooking,
   onNavigateBlogs,
-  onNavigateHome
+  onNavigateHome,
+  hasMobileStickyCta = false,
 }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -45,7 +47,13 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#383E45] text-[#FAF8F5] pt-20 pb-12 border-t border-[#464D55]">
+    <footer
+      className={`bg-[#383E45] text-[#FAF8F5] pt-20 border-t border-[#464D55] ${
+        hasMobileStickyCta
+          ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] min-[769px]:pb-12'
+          : 'pb-12'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Grid */}

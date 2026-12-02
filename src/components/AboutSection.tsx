@@ -9,11 +9,12 @@ import sessionNotesJpg480 from '../assets/images/therapy_session_notes-480.jpg';
 
 const TEXT_STORAGE_KEY = 'katrina_about_text_v100';
 
-const DEFAULT_ABOUT_TEXT = `Mani sauc Katrīna Rozenbaha, un es esmu **reģistrēta klīniskā psiholoģe**. Savā praksē esmu sniegusi atbalstu **vairāk nekā 1000 cilvēkiem**, konsultējot individuāli un vadot izglītojošas lekcijas par mentālo veselību un personīgo izaugsmi.
+const DEFAULT_ABOUT_TEXT = `Mani sauc Katrīna Rozenbaha, un esmu **reģistrēta klīniskā psiholoģe**. Savā praksē esmu sniegusi atbalstu **vairāk nekā 1000 cilvēkiem**, konsultējot individuāli un vadot izglītojošas lekcijas par mentālo veselību un personīgo izaugsmi. Savā darbā apvienoju empātisku attieksmi ar **zinātniski pamatotām metodēm**, pielāgojot procesu katram individuāli.
 
-Es ticu, ka **ikvienam cilvēkam piemīt iekšējie resursi un daudzas stiprās puses**, taču nereti to ir grūti saskatīt vienatnē. Un vēl grūtāk - sarežģītos un sāpīgos dzīves posmos. Mans mērķis ir radīt **drošu un atbalstošu vidi**, kurā katrs cilvēks var brīvi runāt par sev svarīgo, iepazīt savus iekšējos resursus, atklāt jaunas iespējas savas mentālās veselības stiprināšanai un veidot ceļu uz pārmaiņām.
+Es ticu, ka **katram cilvēkam piemīt daudzi iekšējie resursi un stiprās puses**, taču nereti tās ir grūti saskatīt vienatnē. Un vēl grūtāk - sarežģītos un sāpīgos dzīves posmos. Mans mērķis ir radīt **drošu vidi**, kurā Tu vari labāk iepazīt sevi. Rezultātā būs mazāk haosa galvā, vairāk skaidrības un konkrēti soļi, ko darīt tālāk.
 
-Savā darbā apvienoju empātisku un pieņemošu attieksmi ar **zinātniski pamatotām metodēm**, pielāgojot konsultēšanas procesu katra cilvēka individuālajām vajadzībām un mērķiem.`;
+**Kā izskatās pirmā konsultācija?**
+Es uzdošu Tev jautājumus un pamazām kopā saliksim to „puzli“, kas ir Tava līdzšinējā dzīves pieredze. Tad nospraudīsim mērķus, piemēram, uzlabot attiecības, mazināt trauksmi, vairot dzīvesprieku vai saņemt atbalstu sarežģītā dzīves posmā. Turpmākajās tikšanās reizēs soli pa solim virzīsimies uz izvēlēto mērķi.`;
 
 export const AboutSection: React.FC = () => {
   const [aboutText] = useState(() => {
@@ -79,10 +80,10 @@ export const AboutSection: React.FC = () => {
               Sveiks,
             </h2>
 
-            {/* Formatted Paragraphs: 7% smaller on mobile, 10% smaller on desktop (18px), #373737 color */}
-            <div className="space-y-6 text-[16.7px] sm:text-xl lg:text-[18px] leading-relaxed text-[#373737] font-normal text-justify">
+            {/* Formatted Paragraphs: 16px on mobile, 20px on sm, 18px on desktop, 1.4 line-height, #373737 color */}
+            <div className="space-y-6 text-base sm:text-xl lg:text-[18px] leading-[1.4] text-[#373737] font-normal text-justify">
               {paragraphs.map((para, idx) => (
-                <p key={idx} className="text-[16.7px] sm:text-xl lg:text-[18px] leading-relaxed text-[#373737] font-normal text-justify">
+                <p key={idx} className="text-base sm:text-xl lg:text-[18px] leading-[1.4] text-[#373737] font-normal text-justify whitespace-pre-line">
                   {renderFormattedText(para, 'font-semibold text-[#373737]')}
                 </p>
               ))}

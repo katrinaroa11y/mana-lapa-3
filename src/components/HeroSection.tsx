@@ -56,8 +56,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
           {/* Left Column: Editorial Headline & Copy */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             
-            {/* Practice Category Eyebrow */}
-            <div className="flex items-center justify-center sm:justify-start sm:space-x-3 mb-6 anim-fade-up">
+            {/* Practice Category Eyebrow - desktop/tablet only */}
+            <div className="hidden md:flex items-center justify-center sm:justify-start sm:space-x-3 mb-6 anim-fade-up">
               <span className="hidden sm:block w-8 h-px bg-[#668261]" />
               <span className="text-[9.5px] sm:text-xs font-semibold uppercase tracking-[0.07em] sm:tracking-[0.2em] text-[#668261] text-center sm:text-left whitespace-nowrap">
                 Shēmu terapija | EMDR | Klīniskā psiholoģija
@@ -73,8 +73,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
             </h1>
 
             {/* Subtitle / Intro Statement */}
-            <p className="text-base sm:text-lg text-[#455260] font-normal max-w-xl leading-relaxed mb-9 text-justify anim-fade-up anim-delay-160">
-              Klīniskās psiholoģes konsultācijas trauksmes, stresa, depresijas, izdegšanas, attiecību problēmu un citu emocionālu grūtību risināšanai. Konsultācijas attālināti visā Latvijā un klātienē Rīgā.
+            <p className="text-base sm:text-lg text-[#333333] sm:text-[#455260] font-normal max-w-xl leading-[1.5] sm:leading-relaxed mb-9 text-justify anim-fade-up anim-delay-160">
+              Klīniskās psiholoģes konsultācijas trauksmes, stresa, depresijas, izdegšanas, attiecību problēmu un citu emocionālu grūtību risināšanai. Konsultācijas klātienē Rīgā un tiešsaistē.
             </p>
 
             {/* Action Buttons */}
@@ -85,10 +85,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
                 className="inline-flex items-center justify-center space-x-2.5 bg-[#e08e69] hover:bg-[#cb7c57] text-[#FAF8F5] py-3.5 px-7 rounded-md font-medium text-sm sm:text-base tracking-wide transition-all cursor-pointer border border-[#e08e69] hover:border-[#cb7c57] hover:shadow-sm"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Pieteikties konsultācijai</span>
+                <span>Pieteikt pirmo tikšanos</span>
               </button>
 
               <a
+                id="hero-more-about-btn"
                 href="#par-mani"
                 onClick={(e) => {
                   e.preventDefault();

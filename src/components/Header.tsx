@@ -215,7 +215,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full inline-flex items-center justify-center space-x-2 bg-[#e08e69] hover:bg-[#cb7c57] text-[#FAF8F5] py-3 rounded-md text-sm font-medium tracking-wide transition-all border border-[#e08e69] cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
-              <span>Pieteikties konsultācijai</span>
+              <span>Pieteikt pirmo tikšanos</span>
             </button>
 
             <button
