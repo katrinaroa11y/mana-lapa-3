@@ -76,7 +76,7 @@ Pēc vision board veidošanas saņemsi arī uzdevumus un psihologu veidotās dar
 <b>Pieteikšanās:</b> rakstot uz <a href="mailto:katrina.rozenbaha@gmail.com?subject=Pieteikums%20Vision%20Board%20Meistarklasei" class="underline text-[#668261] font-medium hover:text-[#4F684B]">katrina.rozenbaha@gmail.com</a>
 
 Vai arī šeit:
-<div class="pt-3 pb-2"><a href="https://buy.stripe.com/5kQ7sK3YAdI04Xgare0VO09" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 bg-[#5a855a] hover:bg-[#4b714b] text-[#FAF8F5] px-7.5 py-3.5 rounded-md font-semibold text-[15px] tracking-wider uppercase transition-all shadow-xs hover:shadow-md cursor-pointer border border-[#5a855a] hover:border-[#4b714b] no-underline">REZERVĀCIJA</a></div>`
+<div class="pt-3 pb-2"><a href="https://buy.stripe.com/dRm28q2Uw33m2P82YM0VO0b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 bg-[#5a855a] hover:bg-[#4b714b] text-[#FAF8F5] px-7.5 py-3.5 rounded-md font-semibold text-[15px] tracking-wider uppercase transition-all shadow-xs hover:shadow-md cursor-pointer border border-[#5a855a] hover:border-[#4b714b] no-underline">REZERVĀCIJA</a></div>`
         },
         {
           heading: 'Vai šī pieredze var tikt iegādāta kā dāvana?',
